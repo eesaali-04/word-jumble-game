@@ -29,4 +29,23 @@ def play_game():
 
         print(f'Here is your jumbled word: {jumbled_word}')
 
+        # Option for hint
+        hint = input('Do you want a hint? (yes/no) ').lower()
+        if hint == 'yes':
+            print(give_hint(word))
+        guess = input('Guess the word. ').lower()
 
+        # Input validation
+        while not guess.isalpha():
+            print('Invalid input. Please enter only letters. ')
+            guess = input('Guess the word. ').lower()
+
+        if guess == word:
+            print('Congratulations. You guessed the word correctly.')
+            score += 1
+        else:
+            print(f'Sorry you guessed the word incorrectly. The word was {word}')
+    
+    print(f'The game is complete. Your final score is {score}/5 ')
+
+play_game()
